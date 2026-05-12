@@ -1,9 +1,17 @@
-import { validadorUsuario } from '../src/validador.js';
+import { emailValido, senhaValida, idadeValida } from "./validadorUsuario";
 
-describe('UserValidator (Initial State)', () => {
-  test('deve validar um usuário correto', () => {
-    const user = { email: 'test@atitus.edu.br', password: 'password123', age: 20 };
-    expect(validadorUsuario(user)).toBe(true);
-  });
+test("email válido", () => {
+  expect(emailValido("user@email.com")).toBe(true);
 });
 
+test("email inválido", () => {
+  expect(emailValido("useremail.com")).toBe(false);
+});
+
+test("senha mínima", () => {
+  expect(senhaValida("12345678")).toBe(true);
+});
+
+test("idade mínima", () => {
+  expect(idadeValida(18)).toBe(true);
+});

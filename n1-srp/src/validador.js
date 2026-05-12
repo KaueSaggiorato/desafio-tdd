@@ -1,6 +1,19 @@
+export function emailValido(email) {
+  return email.includes('@');
+}
+
+export function senhaValida(password) {
+  return password.length >= 8;
+}
+
+export function idadeValida(age) {
+  return age >= 18;
+}
+
 export function validadorUsuario(usuario) {
-  if (!usuario.email.includes('@')) return false;
-  if (usuario.password.length < 8) return false;
-  if (usuario.age < 18) return false;
-  return true;
+  return (
+    emailValido(usuario.email) &&
+    senhaValida(usuario.password) &&
+    idadeValida(usuario.age)
+  );
 }
